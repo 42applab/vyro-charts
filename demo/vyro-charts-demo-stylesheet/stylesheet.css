@@ -1,0 +1,316 @@
+/* Vyro Charts demo look. Project stylesheet (Perspective > Styles > stylesheet.css).
+   Every rule sits under .psc-vyro-demo, the class on the demo view's root, so nothing
+   else in a project that imports this file changes. By 42 App Lab. */
+
+.psc-vyro-demo {
+  /* Perspective's own variables, re-set for this view only. The charts read these too. */
+  --containerRoot: #f5f5f7;
+  --container: #ffffff;
+  --label: #1d1d1f;
+  --neutral-70: #6e6e73;
+  --neutral-50: #aeaeb2;
+  --border: rgba(0, 0, 0, 0.08);
+  --callToAction: #0071e3;
+
+  --vd-nested: #e8e8ed;
+  --vd-fill: rgba(0, 0, 0, 0.05);
+  --vd-fill-hover: rgba(0, 0, 0, 0.09);
+  --vd-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.08);
+  --vd-pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  --vd-glass: rgba(232, 232, 237, 0.72);
+  --vd-glass-on: #ffffff;
+  --vd-on-accent: #ffffff;
+  --vd-good: #248a3d;
+  --vd-bad: #d70015;
+  --vd-grad-1: linear-gradient(35deg, #0058d0 0%, #38a3ff 100%);
+  --vd-grad-2: linear-gradient(35deg, #7a3fe0 0%, #c28bff 100%);
+  --vd-grad-3: linear-gradient(35deg, #14853b 0%, #4fcf78 100%);
+  --vd-grad-4: linear-gradient(35deg, #d9480f 0%, #ffa726 100%);
+  --vd-grad-5: linear-gradient(35deg, #d6245a 0%, #ff7a9c 100%);
+  --vd-copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236e6e73' d='M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E");
+  --vd-copied-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23248a3d' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  --vd-copy-fail-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d70015' d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+  --vd-radius-card: 22px;
+  --vd-radius-hero: 28px;
+  --vd-radius-control: 12px;
+  --vd-ease: 0.32s cubic-bezier(0.4, 0, 0.6, 1);
+
+  background-color: var(--containerRoot);
+  color: var(--label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.psc-vyro-demo.psc-vyro-demo-dark {
+  --containerRoot: #000000;
+  --container: #1c1c1e;
+  --label: #f5f5f7;
+  --neutral-70: #98989d;
+  --neutral-50: #636366;
+  --border: rgba(255, 255, 255, 0.1);
+  --callToAction: #2997ff;
+
+  --vd-nested: #2c2c2e;
+  --vd-fill: rgba(255, 255, 255, 0.08);
+  --vd-fill-hover: rgba(255, 255, 255, 0.14);
+  --vd-card-shadow: none;
+  --vd-pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+  --vd-glass: rgba(66, 66, 69, 0.72);
+  --vd-glass-on: rgba(255, 255, 255, 0.18);
+  --vd-copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2398989d' d='M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E");
+  --vd-copied-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2330d158' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  --vd-copy-fail-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff453a' d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+  --vd-good: #30d158;
+  --vd-bad: #ff453a;
+  --vd-grad-1: linear-gradient(35deg, #2575dc 0%, #84c7e8 100%);
+  --vd-grad-2: linear-gradient(35deg, #9666c7 0%, #cba0dc 100%);
+  --vd-grad-3: linear-gradient(35deg, #6fe07a 0%, #b2e879 100%);
+  --vd-grad-4: linear-gradient(35deg, #ff9f0a 0%, #ffd60a 100%);
+  --vd-grad-5: linear-gradient(35deg, #ff375f 0%, #ff9eb1 100%);
+}
+
+.psc-vyro-demo .ia_labelComponent,
+.psc-vyro-demo .ia_button--primary,
+.psc-vyro-demo .ia_button--secondary,
+.psc-vyro-demo .ia_dropdown,
+.psc-vyro-demo .ia_multiStateButton__button {
+  font-family: inherit;
+}
+
+/* Same spacing and no mount animation on every theme (some themes add a margin or a fade to
+   each component; a fade on a container would also unpin the big view and the settings panel). */
+.psc-vyro-demo [data-component] { margin: 0; }
+.psc-vyro-demo .flex-container { animation: none; }
+
+/* Made for a full HD screen: on a wider one the page stays 1920px wide, centred, and the
+   page color fills the sides. The big view's backdrop still covers the whole window. */
+.psc-vyro-demo > [data-component]:not(.psc-vd-overlay) {
+  align-self: center;
+  max-width: 1920px;
+  width: 100%;
+}
+
+/* The whole page scrolls as one, in the root view, so the scrollbar sits at the window's right
+   edge on any screen width. The tab bar stays at the top as a frosted pill while the page moves
+   under it. */
+.psc-vyro-demo > .psc-vd-nav {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  flex-shrink: 0;
+}
+.psc-vyro-demo > [data-component]:not(.psc-vd-overlay) { flex-shrink: 0; }
+.psc-vyro-demo .psc-vd-tabs { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
+
+/* Type */
+.psc-vyro-demo .psc-vd-eyebrow { color: var(--neutral-70); font-size: 17px; font-weight: 600; }
+.psc-vyro-demo .psc-vd-hero { color: var(--label); font-size: clamp(34px, 4.6vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.psc-vyro-demo .psc-vd-lead { color: var(--neutral-70); font-size: 19px; font-weight: 400; line-height: 1.35; white-space: normal; }
+.psc-vyro-demo .psc-vd-title { color: var(--label); font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.psc-vyro-demo .psc-vd-sub { color: var(--neutral-70); font-size: 15px; white-space: normal; }
+.psc-vyro-demo .psc-vd-brand { color: var(--label); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.psc-vyro-demo .psc-vd-card-title { color: var(--neutral-70); font-size: 13px; font-weight: 600; }
+.psc-vyro-demo .psc-vd-caption { color: var(--neutral-70); font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psc-vyro-demo .psc-vd-stat { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--label); }
+.psc-vyro-demo .psc-vd-grad-1,
+.psc-vyro-demo .psc-vd-grad-2,
+.psc-vyro-demo .psc-vd-grad-3,
+.psc-vyro-demo .psc-vd-grad-4,
+.psc-vyro-demo .psc-vd-grad-5 { -webkit-background-clip: text; background-clip: text; color: transparent; align-self: flex-start; }
+.psc-vyro-demo .psc-vd-grad-1 { background-image: var(--vd-grad-1); }
+.psc-vyro-demo .psc-vd-grad-2 { background-image: var(--vd-grad-2); }
+.psc-vyro-demo .psc-vd-grad-3 { background-image: var(--vd-grad-3); }
+.psc-vyro-demo .psc-vd-grad-4 { background-image: var(--vd-grad-4); }
+.psc-vyro-demo .psc-vd-grad-5 { background-image: var(--vd-grad-5); }
+.psc-vyro-demo .psc-vd-good { color: var(--vd-good); font-size: 12px; font-weight: 600; }
+.psc-vyro-demo .psc-vd-bad { color: var(--vd-bad); font-size: 12px; font-weight: 600; }
+
+/* Cards */
+.psc-vyro-demo .psc-vd-card {
+  background-color: var(--container);
+  border: none;
+  border-radius: var(--vd-radius-card);
+  box-shadow: var(--vd-card-shadow);
+  padding: 14px 16px 12px;
+}
+/* Every card (charts, KPI tiles, widgets) fades in over 0.5 s when it appears: on load and on
+   every tab change. Opacity only, never a transform, so the pinned settings panel and the big
+   view (position: fixed) keep their place. */
+@keyframes vd-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.psc-vyro-demo .psc-vd-card,
+.psc-vyro-demo .psc-vd-hero-chart { animation: vd-fade-in 0.5s ease-out both; }
+.psc-vyro-demo .psc-vd-card-hero { border-radius: var(--vd-radius-hero); padding: 20px 22px 14px; }
+.psc-vyro-demo .psc-vd-hero-chart { background: transparent; box-shadow: none; padding: 0 6px 4px; }
+.psc-vyro-demo .psc-vd-popup {
+  background-color: var(--container);
+  border-radius: var(--vd-radius-hero);
+  box-shadow: var(--vd-pop-shadow);
+}
+
+/* Pills: the Live box and the tab bar */
+.psc-vyro-demo .psc-vd-pill {
+  background-color: var(--container);
+  border-radius: 999px;
+  box-shadow: var(--vd-card-shadow);
+  padding: 4px 8px 4px 14px;
+}
+.psc-vyro-demo .psc-vd-tabs {
+  background-color: var(--vd-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-radius: 28px;
+  padding: 5px;
+}
+.psc-vyro-demo .psc-vd-tabs .psc-vd-tab,
+.psc-vyro-demo .psc-vd-tabs .psc-vd-tab:enabled:hover {
+  background-color: transparent;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--neutral-70);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: background-color var(--vd-ease), color var(--vd-ease);
+}
+.psc-vyro-demo .psc-vd-tabs .psc-vd-tab:enabled:hover { color: var(--label); }
+.psc-vyro-demo .psc-vd-tabs .psc-vd-tab.psc-vd-tab-on,
+.psc-vyro-demo .psc-vd-tabs .psc-vd-tab.psc-vd-tab-on:enabled:hover {
+  background-color: var(--vd-glass-on);
+  color: var(--label);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Buttons */
+.psc-vyro-demo .ia_button--primary,
+.psc-vyro-demo .ia_button--secondary {
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: background-color var(--vd-ease), color var(--vd-ease);
+}
+.psc-vyro-demo .ia_button--primary { background-color: var(--callToAction); color: var(--vd-on-accent); }
+.psc-vyro-demo .ia_button--secondary { background-color: var(--vd-fill); color: var(--label); }
+.psc-vyro-demo .ia_button--secondary:enabled:hover { background-color: var(--vd-fill-hover); }
+.psc-vyro-demo .psc-vd-icon { border-radius: 50%; transition: background-color var(--vd-ease); }
+.psc-vyro-demo .psc-vd-icon:hover { background-color: var(--vd-fill-hover); }
+
+/* Speed buttons: one segmented control */
+.psc-vyro-demo .ia_multiStateButton__button {
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  font-weight: 500;
+  transition: background-color var(--vd-ease), color var(--vd-ease);
+}
+.psc-vyro-demo .ia_multiStateButton__button--primary--unselected,
+.psc-vyro-demo .ia_multiStateButton__button--secondary--unselected { background-color: transparent; color: var(--neutral-70); }
+
+/* Fields */
+.psc-vyro-demo .ia_dropdown,
+.psc-vyro-demo .ia_textArea,
+.psc-vyro-demo .ia_inputField,
+.psc-vyro-demo .ia_numericEntryFieldComponent {
+  background-color: var(--vd-fill);
+  border: none;
+  border-radius: var(--vd-radius-control);
+  box-shadow: none;
+  color: var(--label);
+}
+.psc-vyro-demo .ia_dropdown { padding-left: 6px; }
+.psc-vyro-demo .ia_textArea { padding: 10px 12px; }
+
+/* Toggle */
+.psc-vyro-demo .ia_toggleSwitch__track { border-radius: 999px; background-color: var(--vd-nested); border: none; }
+.psc-vyro-demo .ia_toggleSwitch__track--selected { background-color: #34c759; }
+.psc-vyro-demo .ia_toggleSwitch__thumb,
+.psc-vyro-demo .ia_toggleSwitch__thumb--selected { background-color: #ffffff; border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+
+/* Slider */
+.psc-vyro-demo .ia_slider__rail { background-color: var(--vd-nested); border-radius: 999px; }
+.psc-vyro-demo .ia_slider__track { background-color: var(--callToAction); border-radius: 999px; }
+.psc-vyro-demo .ia_slider__handle { background-color: #ffffff; border: none; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+
+/* Scrollbars: no track, a thin rounded thumb that shows while the pointer is over the box.
+   The same rules as the Vyro themes, so the demo looks right on any theme. */
+.psc-vyro-demo { color-scheme: light; --vd-scroll: rgba(0, 0, 0, 0.22); --vd-scroll-strong: rgba(0, 0, 0, 0.42); }
+.psc-vyro-demo.psc-vyro-demo-dark { color-scheme: dark; --vd-scroll: rgba(255, 255, 255, 0.22); --vd-scroll-strong: rgba(255, 255, 255, 0.42); }
+.psc-vyro-demo, .psc-vyro-demo * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.psc-vyro-demo:hover, .psc-vyro-demo *:hover { scrollbar-color: var(--vd-scroll) transparent; }
+.psc-vyro-demo ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+.psc-vyro-demo ::-webkit-scrollbar-track, .psc-vyro-demo ::-webkit-scrollbar-corner { background: transparent; }
+.psc-vyro-demo ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.psc-vyro-demo ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background-color: transparent; background-clip: padding-box; min-height: 32px; }
+.psc-vyro-demo :hover::-webkit-scrollbar-thumb { background-color: var(--vd-scroll); }
+.psc-vyro-demo ::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--vd-scroll-strong); }
+
+/* Copy icon on every card: copies the chart as JSON in one click */
+.psc-vyro-demo .vd-copy {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--vd-copy-icon) center / 17px 17px no-repeat;
+  background-color: transparent;
+  transition: background-color var(--vd-ease);
+}
+.psc-vyro-demo .vd-copy:hover { background-color: var(--vd-fill-hover); }
+.psc-vyro-demo .vd-copy.vd-copied { background-image: var(--vd-copied-icon); }
+.psc-vyro-demo .vd-copy.vd-copy-fail { background-image: var(--vd-copy-fail-icon); }
+.psc-vyro-demo .ia_markdownComponent:has(.vd-copy) { padding: 0; overflow: visible; }
+.psc-vyro-demo .ia_markdownComponent:has(.vd-copy) p { margin: 0; line-height: 0; }
+
+/* Tooltips open in a layer outside the view, so this rule is not scoped to the demo. */
+.psc-vd-tip {
+  background-color: rgba(29, 29, 31, 0.92);
+  color: #f5f5f7;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Map on the dashboard: calm grey tiles, darkened in dark mode */
+.psc-vyro-demo .leaflet-tile-pane { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
+.psc-vyro-demo.psc-vyro-demo-dark .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.78) contrast(0.9); }
+.psc-vyro-demo .leaflet-container { background: var(--vd-nested); font-family: inherit; }
+.psc-vyro-demo .leaflet-tooltip { background: rgba(29, 29, 31, 0.92); color: #f5f5f7; border: none; border-radius: 10px; font-size: 12px; font-weight: 500; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.psc-vyro-demo .leaflet-tooltip-top::before { border-top-color: rgba(29, 29, 31, 0.92); }
+
+/* Table on the dashboard */
+.psc-vyro-demo .psc-vd-table { background-color: transparent; border: none; font-size: 13px; }
+.psc-vyro-demo .psc-vd-table .ia_table__head__header__cell { background-color: transparent; color: var(--neutral-70); font-weight: 600; border: none; border-bottom: 1px solid var(--border); }
+.psc-vyro-demo .psc-vd-table .ia_table__body,
+.psc-vyro-demo .psc-vd-table .ia_table__body__row--even,
+.psc-vyro-demo .psc-vd-table .ia_table__body__row--odd,
+.psc-vyro-demo .psc-vd-table .ia_table__headContainer,
+.psc-vyro-demo .psc-vd-table .ia_table__head { background-color: transparent; }
+.psc-vyro-demo .psc-vd-table .ia_table__cell { border: none; border-bottom: 1px solid var(--border); color: var(--label); background-color: transparent; }
+.psc-vyro-demo .psc-vd-table .ia_table__body__row:hover .ia_table__cell { background-color: var(--vd-fill); }
+.psc-vyro-demo .psc-vd-table .ia_table__body__row--selected .ia_table__cell { background-color: var(--vd-fill-hover); }
+
+/* Phones and narrow windows */
+@media (max-width: 760px) {
+  .psc-vyro-demo { padding: 10px 12px 0 !important; }
+  .psc-vyro-demo .psc-vd-tabs { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; max-width: 100%; }
+  .psc-vyro-demo .psc-vd-hero { font-size: 38px; }
+  .psc-vyro-demo .psc-vd-lead { font-size: 16px; }
+  .psc-vyro-demo .psc-vd-title { font-size: 26px; }
+  .psc-vyro-demo .psc-vd-stat { font-size: 24px !important; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psc-vyro-demo * { transition: none !important; animation: none !important; }
+}

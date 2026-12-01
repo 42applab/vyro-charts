@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyro Charts for Ignition Perspective</title>
+<meta name="description" content="Beautiful, live Chart.js charts for Ignition Perspective 8.1 and 8.3. By 42 App Lab.">
+<meta property="og:title" content="Vyro Charts for Ignition Perspective">
+<meta property="og:description" content="Beautiful, live Chart.js charts for Ignition Perspective 8.1 and 8.3. Free, MIT License.">
+<meta property="og:image" content="images/hero-dark.png">
+<style>
+:root {
+  --page: #f5f5f7; --card: #ffffff; --nested: #e8e8ed; --text: #1d1d1f; --muted: #6e6e73;
+  --accent: #0071e3; --line: rgba(0,0,0,.08); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.08);
+  --c1: #0071e3; --c2: #30b158; --c3: #ff9f0a; --c4: #ff375f; --c5: #8e5cf7; --c6: #00a39a;
+  --glass: rgba(245,245,247,.72);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --page: #000000; --card: #1c1c1e; --nested: #2c2c2e; --text: #f5f5f7; --muted: #86868b;
+  --accent: #2997ff; --line: rgba(255,255,255,.1); --shadow: none;
+  --c1: #2997ff; --c2: #30d158; --c3: #ffb340; --c4: #ff6482; --c5: #a385ff; --c6: #40c8e0;
+  --glass: rgba(22,22,23,.72);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; transition: background .32s cubic-bezier(.4,0,.6,1), color .32s;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+nav {
+  position: sticky; top: 0; z-index: 10; background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; gap: 20px; height: 52px; }
+nav .brand { font-weight: 600; color: var(--text); margin-right: auto; }
+nav .brand span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+nav a.link { color: var(--text); font-size: 14px; opacity: .85; }
+@media (max-width: 640px) { nav a.link { display: none; } }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  border-radius: 999px; padding: 10px 20px; font: inherit; font-size: 15px; font-weight: 500;
+  background: var(--accent); color: #fff; transition: transform .2s, opacity .2s;
+}
+.pill:hover { opacity: .9; text-decoration: none; }
+.pill.ghost { background: var(--nested); color: var(--text); }
+.pill.small { padding: 6px 14px; font-size: 13px; }
+header.hero { text-align: center; padding: 72px 0 24px; }
+.eyebrow { color: var(--muted); font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+h1 { font-size: clamp(40px, 7vw, 80px); line-height: 1.04; letter-spacing: -0.03em; margin: 0; font-weight: 700; }
+.lead { font-size: clamp(18px, 2.2vw, 24px); color: var(--muted); max-width: 760px; margin: 18px auto 28px; line-height: 1.35; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-chart { height: clamp(260px, 40vw, 440px); margin: 40px 0 8px; position: relative; }
+.caption { color: var(--muted); font-size: 13px; text-align: center; }
+section { padding: 72px 0 8px; }
+h2 { font-size: clamp(30px, 4.5vw, 48px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 12px; text-align: center; }
+.sub { text-align: center; color: var(--muted); font-size: 19px; max-width: 720px; margin: 0 auto 36px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+.card {
+  background: var(--card); border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+  transition: background .32s, transform .32s cubic-bezier(.4,0,.6,1);
+}
+.card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .chart { height: 220px; margin-top: 14px; position: relative; }
+.stat { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  background: linear-gradient(90deg, var(--c1), var(--c5)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat.g2c { background-image: linear-gradient(90deg, var(--c2), var(--c6)); }
+.stat.g3c { background-image: linear-gradient(90deg, var(--c3), var(--c4)); }
+.shot { border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); background: var(--card); }
+.shot img { width: 100%; height: auto; }
+.shot figcaption { padding: 12px 16px; color: var(--muted); font-size: 14px; }
+figure { margin: 0; }
+.phones { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.phones img { width: 240px; border-radius: 28px; box-shadow: var(--shadow); }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+ol.steps li { counter-increment: s; position: relative; padding: 0 0 0 52px; min-height: 40px; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--nested); display: grid; place-items: center; font-weight: 600; }
+ol.steps li + li { margin-top: 18px; }
+code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--nested); border-radius: 6px; padding: 2px 6px; }
+pre { background: var(--nested); border-radius: 14px; padding: 16px; overflow-x: auto; margin: 14px 0 0; }
+pre code { background: none; padding: 0; }
+footer { padding: 72px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+footer p { margin: 6px 0; }
+.toggle { background: var(--nested); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Vyro Charts<span>by 42 App Lab</span></a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#live">Live charts</a>
+    <a class="link" href="#demo">Demo</a>
+    <a class="link" href="#install">Install</a>
+    <button class="pill small toggle" id="themeToggle" type="button" aria-label="Switch light and dark">Dark</button>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Vyro Charts 2.0 for Ignition Perspective</p>
+      <h1>Every chart. Alive.</h1>
+      <p class="lead">Beautiful, live Chart.js charts for Ignition 8.1 and 8.3. One property for a calm, polished look. Smooth live data. Light and dark. Free to use.</p>
+      <div class="actions">
+        <a class="pill" href="https://github.com/42applab/vyro-charts/releases/latest">Download the module</a>
+        <a class="pill ghost" href="https://42applab.com/apps/vyro/demo/">Try the live demo</a>
+        <a class="pill ghost" href="https://github.com/42applab/vyro-charts#readme">Read the docs</a>
+      </div>
+      <div class="hero-chart"><canvas id="hero" aria-label="A live chart of wind power, solar power and grid demand"></canvas></div>
+      <p class="caption">This chart is live in your browser, drawn the same way the module draws it in Perspective.</p>
+    </header>
+
+    <section id="features">
+      <h2>Made for operators. Loved by designers.</h2>
+      <p class="sub">Everything Chart.js can do, inside Perspective, with the polish of a modern product page.</p>
+      <div class="grid g3">
+        <div class="card"><h3>The Vyro look</h3><p><code>look.preset = "vyro"</code> gives smooth lines with a gradient fill, rounded bars, a quiet grid and soft tooltips. Your own settings always win.</p></div>
+        <div class="card"><h3>Smooth live data</h3><p>The <code>scroll</code> prop glides a window over your data in the browser. Live lines move evenly, with no jumps at the ends.</p></div>
+        <div class="card"><h3>Follows your theme</h3><p>Text, grid, font and palette come from the Perspective theme, chart by chart. <code>var(--token)</code> colors work everywhere.</p></div>
+        <div class="card"><h3>Ignition data, as it is</h3><p>Bind a tag history or query dataset. A date column gets a time axis by itself.</p></div>
+        <div class="card"><h3>Zoom, annotations, labels</h3><p>Wheel and pinch zoom with a zoom event back to Python, alarm bands and setpoints, values on bars.</p></div>
+        <div class="card"><h3>8.1 and 8.3</h3><p>One component id on both, signed by 42 App Lab, no internet needed at run time. MIT licensed.</p></div>
+      </div>
+    </section>
+
+    <section id="live">
+      <h2>Try them. Right here.</h2>
+      <p class="sub">The same charts as in the module, running in your browser. Switch light and dark at the top.</p>
+      <div class="grid g4">
+        <div class="card"><p>Power output</p><div class="stat" id="kpi1">148.9 MW</div><div class="chart" style="height:90px"><canvas id="spark1"></canvas></div></div>
+        <div class="card"><p>Wind speed</p><div class="stat g2c" id="kpi2">10.5 m/s</div><div class="chart" style="height:90px"><canvas id="spark2"></canvas></div></div>
+        <div class="card"><p>Energy today</p><div class="stat g3c" id="kpi3">2,815 MWh</div><div class="chart" style="height:90px"><canvas id="spark3"></canvas></div></div>
+        <div class="card"><p>Availability</p><div class="stat g2c" id="kpi4">97.7 %</div><div class="chart" style="height:90px"><canvas id="spark4"></canvas></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3>Energy by turbine</h3><p>Rounded bars, palette from the theme.</p><div class="chart"><canvas id="bars"></canvas></div></div>
+        <div class="card"><h3>Generation by source</h3><p>Stacked areas with gradient fills.</p><div class="chart"><canvas id="areas"></canvas></div></div>
+        <div class="card"><h3>Energy mix</h3><p>Doughnut with rounded segments.</p><div class="chart"><canvas id="mix"></canvas></div></div>
+        <div class="card"><h3>Turbine health</h3><p>Radar against a target.</p><div class="chart"><canvas id="radar"></canvas></div></div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>A 73-chart demo, ready to import.</h2>
+      <p class="sub">A wind and solar park in Perspective: an overview, a dashboard with a map and a table, a chart configurator, and every chart type. Import the zip and open it.</p>
+      <div class="grid g2">
+        <figure class="shot"><img src="images/overview-grid-dark.png" alt="Overview with KPI tiles and charts, dark" loading="lazy"><figcaption>Overview: hero chart, KPI tiles, rings and trends</figcaption></figure>
+        <figure class="shot"><img src="images/dashboard-light.png" alt="Dashboard with map and table, light" loading="lazy"><figcaption>Dashboard: site filter, map, turbine table</figcaption></figure>
+        <figure class="shot"><img src="images/chart-types-light.png" alt="Every chart type" loading="lazy"><figcaption>Every chart type, in the Vyro look</figcaption></figure>
+        <figure class="shot"><img src="images/configurator-dark.png" alt="The chart configurator" loading="lazy"><figcaption>Configurator: build a chart, copy the JSON</figcaption></figure>
+      </div>
+      <div class="phones" style="margin-top:24px">
+        <img src="images/phone-overview-dark.png" alt="The demo on a phone" loading="lazy">
+        <img src="images/phone-grid-dark.png" alt="Round charts on a phone" loading="lazy">
+      </div>
+    </section>
+
+    <section id="themes">
+      <h2>Two themes. Every component.</h2>
+      <p class="sub">vyro-light and vyro-dark restyle every built-in Perspective component: soft cards, rounder corners, pill buttons and quiet scrollbars.</p>
+      <figure class="shot"><img src="images/theme-gallery.png" alt="Every Perspective component in vyro-dark" loading="lazy"><figcaption>The theme gallery: every Perspective component in vyro-dark</figcaption></figure>
+    </section>
+
+    <section id="install">
+      <h2>Install in a minute.</h2>
+      <p class="sub">The module is signed, so no developer mode is needed.</p>
+      <div class="grid g2">
+        <div class="card">
+          <ol class="steps">
+            <li>Download <code>Vyro-Charts.modl</code> for 8.1 or 8.3.</li>
+            <li>On the Gateway: <strong>Config → Modules</strong> (8.1) or <strong>Platform → Modules</strong> (8.3), install it and accept the license and the 42 App Lab certificate.</li>
+            <li>In the Designer, drag a chart from the <strong>Vyro</strong> palette and bind <code>data</code>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Turn on the look</h3>
+          <p>Set two props on any Vyro chart:</p>
+<pre><code>"look":   {"preset": "vyro"},
+"scroll": {"enabled": true, "mode": "follow", "window": 120}</code></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Vyro Charts is free to use under the MIT License. © 2026 42 App Lab · <a href="https://42applab.com">42applab.com</a></p>
+    <p>Charts drawn with Chart.js (MIT). Ignition and Perspective are trademarks of Inductive Automation. Vyro Charts is not made or endorsed by Inductive Automation.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saved = null;
+  try { saved = localStorage.getItem("vyro-theme"); } catch (e) {}
+  var dark = saved ? saved === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var toggle = document.getElementById("themeToggle");
+  function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+  function alpha(hex, a) {
+    var h = hex.replace("#", "");
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
+  function palette() { return ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6"].map(css); }
+
+  // Seeded noise so the sample data looks the same on every visit.
+  var seed = 42;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function series(n, base, swing, wave) {
+    var out = [], v = base;
+    for (var i = 0; i < n; i++) {
+      v += (rnd() - 0.5) * swing;
+      v = v * 0.96 + base * 0.04;
+      out.push(+(v + Math.sin(i / wave) * swing * 2).toFixed(1));
+    }
+    return out;
+  }
+  var N = 720, WINDOW = 120;
+  var wind = series(N, 120, 6, 18), demand = series(N, 150, 3, 40);
+  var solar = []; for (var i = 0; i < N; i++) { var d = Math.sin(((i % 288) / 288) * Math.PI * 2 - Math.PI / 2); solar.push(Math.max(0, +(d * 90 + (rnd() - 0.5) * 6).toFixed(1))); }
+  function pts(list) { return list.map(function (y, x) { return { x: x, y: y }; }); }
+
+  // The Vyro look, as the module applies it: gradient fill from the line color, smooth lines,
+  // no points, 2.5 px width, rounded bars, quiet grid, round legend markers, soft tooltip.
+  function gradient(ctx) {
+    var c = ctx.chart, area = c.chartArea, color = ctx.dataset.borderColor;
+    if (!area) return alpha(color, 0.15);
+    var g = c.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+    g.addColorStop(0, alpha(color, 0.34)); g.addColorStop(1, alpha(color, 0));
+    return g;
+  }
+  function baseOptions(type) {
+    var text = css("--muted"), grid = css("--line"), surface = css("--card"), label = css("--text");
+    var o = {
+      responsive: true, maintainAspectRatio: false, animation: reduce ? false : { duration: 900, easing: "easeOutQuart" },
+      color: text, font: { family: getComputedStyle(document.body).fontFamily },
+      plugins: {
+        legend: { labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, color: text } },
+        tooltip: { backgroundColor: surface, titleColor: label, bodyColor: label, borderColor: grid, borderWidth: 1,
+          cornerRadius: 12, padding: 10, boxPadding: 4, usePointStyle: true }
+      }
+    };
+    if (type === "line" || type === "bar") {
+      o.scales = {
+        x: { grid: { display: false }, border: { display: false }, ticks: { color: text } },
+        y: { grid: { color: grid }, border: { display: false }, ticks: { color: text } }
+      };
+    }
+    return o;
+  }
+  function lineSet(label, data, color, fill) {
+    return { label: label, data: data, borderColor: color, backgroundColor: fill === false ? color : gradient,
+      fill: fill === false ? false : true, tension: 0.4, pointRadius: 0, pointHoverRadius: 4, borderWidth: 2.5 };
+  }
+
+  var charts = {};
+  function build() {
+    Object.keys(charts).forEach(function (k) { charts[k].destroy(); });
+    charts = {};
+    var p = palette();
+
+    var heroOpts = baseOptions("line");
+    heroOpts.animation = false;
+    heroOpts.interaction = { mode: "index", intersect: false };
+    heroOpts.scales.x.type = "linear";
+    heroOpts.scales.x.afterBuildTicks = function (scale) {
+      var ticks = [];
+      for (var v = Math.ceil(scale.min / 24) * 24; v <= scale.max; v += 24) ticks.push({ value: v });
+      scale.ticks = ticks;
+    };
+    heroOpts.scales.x.ticks.callback = function (v) { var h = (Math.round(v) / 12 + 6) % 24; return (h < 10 ? "0" : "") + h + ":00"; };
+    heroOpts.scales.y.ticks.callback = function (v) { return v + " MW"; };
+    heroOpts.scales.y.min = 0; heroOpts.scales.y.max = 230;
+    heroOpts.plugins.legend.position = "top"; heroOpts.plugins.legend.align = "end";
+    charts.hero = new Chart(document.getElementById("hero"), { type: "line", options: heroOpts, data: { datasets: [
+      lineSet("Wind power (MW)", pts(wind), p[0]), lineSet("Solar power (MW)", pts(solar), p[2]), lineSet("Grid demand (MW)", pts(demand), p[4])
+    ] } });
+
+    [["spark1", wind, p[0]], ["spark2", series(96, 10, 0.6, 9), p[4]], ["spark3", series(96, 60, 4, 12), p[2]], ["spark4", series(96, 97, 0.3, 14), p[1]]].forEach(function (s) {
+      var o = baseOptions("line");
+      o.plugins.legend.display = false; o.plugins.tooltip.enabled = false;
+      o.scales.x.display = false; o.scales.y.display = false; o.scales.x.type = "linear";
+      charts[s[0]] = new Chart(document.getElementById(s[0]), { type: "line", options: o, data: { datasets: [lineSet("", pts(s[1].slice(0, 96)), s[2])] } });
+    });
+
+    var bo = baseOptions("bar"); bo.plugins.legend.display = false;
+    charts.bars = new Chart(document.getElementById("bars"), { type: "bar", options: bo, data: {
+      labels: ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10"],
+      datasets: [{ label: "MWh", data: series(10, 420, 60, 3), backgroundColor: p[0], borderRadius: 8, borderWidth: 0, maxBarThickness: 28 }] } });
+
+    var ao = baseOptions("line"); ao.scales.y.stacked = true;
+    var hours = []; for (var h = 0; h < 24; h++) hours.push((h < 10 ? "0" : "") + h + ":00");
+    var a1 = series(24, 60, 8, 4), a2 = hours.map(function (_, i) { return Math.max(0, Math.round(Math.sin((i - 6) / 12 * Math.PI) * 45)); }), a3 = series(24, 18, 4, 5);
+    charts.areas = new Chart(document.getElementById("areas"), { type: "line", options: ao, data: { labels: hours, datasets: [
+      lineSet("Wind", a1, p[0]), lineSet("Solar", a2, p[2]), lineSet("Battery", a3, p[4])] } });
+
+    var mo = baseOptions("doughnut"); mo.cutout = "68%"; mo.plugins.legend.position = "right";
+    charts.mix = new Chart(document.getElementById("mix"), { type: "doughnut", options: mo, data: { labels: ["Wind", "Solar", "Battery", "Grid"],
+      datasets: [{ data: [58, 24, 11, 7], backgroundColor: [p[0], p[2], p[4], p[1]], borderWidth: 0, borderRadius: 6, spacing: 2 }] } });
+
+    var ro = baseOptions("radar");
+    ro.scales = { r: { grid: { color: css("--line") }, angleLines: { color: css("--line") }, pointLabels: { color: css("--muted") }, ticks: { display: false }, suggestedMin: 50, suggestedMax: 100 } };
+    charts.radar = new Chart(document.getElementById("radar"), { type: "radar", options: ro, data: { labels: ["Gearbox", "Blades", "Generator", "Yaw", "Pitch", "Converter"],
+      datasets: [
+        { label: "Today", data: [92, 84, 96, 78, 88, 90], borderColor: p[0], backgroundColor: alpha(p[0], 0.2), pointRadius: 0, borderWidth: 2.5 },
+        { label: "Target", data: [90, 90, 90, 90, 90, 90], borderColor: p[1], backgroundColor: "transparent", borderDash: [4, 4], pointRadius: 0, borderWidth: 2 }] } });
+  }
+
+  // The moving window, like the module's scroll prop in loop mode: only the x range moves.
+  var pos = 0, last = 0, speed = 6, onScreen = true;
+  function step(now) {
+    var c = charts.hero;
+    if (c && onScreen && !reduce) {
+      var dt = last ? Math.min(now - last, 250) : 0;
+      pos += speed * dt / 1000;
+      if (pos + WINDOW > N - 1) pos = 0;
+      c.options.scales.x.min = pos; c.options.scales.x.max = pos + WINDOW;
+      c.update("none");
+    }
+    last = now;
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }).observe(document.getElementById("hero"));
+  }
+
+  function applyTheme() {
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    toggle.textContent = dark ? "Light" : "Dark";
+    if (window.Chart) { build(); var c = charts.hero; c.options.scales.x.min = pos; c.options.scales.x.max = pos + WINDOW; c.update("none"); }
+  }
+  toggle.addEventListener("click", function () {
+    dark = !dark;
+    try { localStorage.setItem("vyro-theme", dark ? "dark" : "light"); } catch (e) {}
+    applyTheme();
+  });
+  applyTheme();
+  if (window.Chart) requestAnimationFrame(step);
+
+  // The KPI numbers tick, as on the demo.
+  if (!reduce) setInterval(function () {
+    var k = document.getElementById("kpi1"); var v = parseFloat(k.textContent) + (rnd() - 0.5) * 3;
+    k.textContent = v.toFixed(1) + " MW";
+  }, 1500);
+})();
+</script>
+</body>
+</html>
