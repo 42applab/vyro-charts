@@ -30,8 +30,11 @@ jobs:
           [ -n "$id" ] || { echo "::error::No release with tag $TAG"; exit 1; }
           gh api "repos/$GH_REPO/releases/$id" > release.json
           echo "RELEASE_ID=$id" >> "$GITHUB_ENV"
+          # Never re-create a release without its files: stop here, before anything is deleted.
+          count="$(jq '[.assets[] | select(.state == "uploaded")] | length' release.json)"
+          [ "$count" -gt 0 ] || { echo "::error::Release $TAG has no uploaded files yet. Attach them, wait for the uploads to finish, then run this again."; exit 1; }
           mkdir assets
-          jq -r '.assets[] | "\(.id) \(.name)"' release.json | while read -r aid aname; do
+          jq -r '.assets[] | select(.state == "uploaded") | "\(.id) \(.name)"' release.json | while read -r aid aname; do
             gh api -H "Accept: application/octet-stream" "repos/$GH_REPO/releases/assets/$aid" > "assets/$aname"
           done
           ls -l assets
@@ -47,6 +50,7 @@ jobs:
           jq -r '.name // env.TAG' release.json > title.txt
           jq -r '.body // ""' release.json > notes.md
           files=(assets/*)
+          [ "${#files[@]}" -gt 0 ] || { echo "::error::No files were downloaded; the release is left as it is."; exit 1; }
           gh api -X DELETE "repos/$GH_REPO/releases/$RELEASE_ID"
           gh release create "$TAG" "${files[@]}" --title "$(cat title.txt)" --notes-file notes.md --latest --verify-tag
           gh release view "$TAG" --json url,author,assets --jq '{url, author: .author.login, assets: [.assets[].name]}'
