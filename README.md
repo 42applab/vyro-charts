@@ -2,7 +2,7 @@
 
 **Beautiful, live Chart.js charts for Ignition Perspective, on 8.1 and 8.3.**
 
-By [42 App Lab](https://42applab.com). Free to use under the [MIT License](LICENSE).
+By [42 App Lab](https://42applab.com). Main developer: Y. Khalil. Free to use under the [MIT License](LICENSE).
 
 ![Vyro Charts: a live wind and solar park in the Vyro dark look](images/hero-dark.png)
 
@@ -990,7 +990,7 @@ Questions and bug reports: open an [issue](https://github.com/42applab/vyro-char
 
 ## License
 
-Vyro Charts is free to use under the [MIT License](LICENSE). Copyright (c) 2026 42 App Lab.
+Vyro Charts is free to use under the [MIT License](LICENSE). Copyright (c) 2026 42 App Lab. Main developer: Y. Khalil.
 
 Vyro Charts bundles Chart.js 4.5.1, @kurkle/color 0.3.4, chartjs-adapter-date-fns 3.0.0, date-fns 2.30.0, chartjs-plugin-annotation 3.1.0, chartjs-plugin-zoom 2.2.0, hammerjs 2.0.8 and chartjs-plugin-datalabels 2.2.0, all MIT licensed. Their copyright notices and license text ship inside the module and are in the module's license.
 
